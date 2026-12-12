@@ -280,7 +280,13 @@ render at joints, hems, face and grip. Inspect padding at the lowest useful mip.
 Author original materials in Blender (procedural or painted) starting from the role named in the
 brief: skin, dry bone, woven cloth, worn leather, corroded metal, painted steel, carved stone,
 glass. Roughness ranges that match the role; edge wear that follows construction and contact,
-not a white outline around every edge; no baked directional lighting in base colour. Then bake
+not a white outline around every edge; no baked directional lighting in base colour. **Exact colour
+& micro-texture matching:** sample median RGB hexes directly from the reference (`hex_to_linear`),
+and for intricate repeating micro-patterns (woven cane/rattan, fabric weave, tile patterns) where
+procedural shaders look muddy, extract a clean un-mirrored swatch directly from the straight-on
+reference (`BOX`-projected or planar-UV mapped, with luminance-derived bump/normal) and bake hero
+props at `2048×2048`. After rendering, numerically compare the rendered median RGB of key material
+patches against the reference and recalibrate albedo until they match closely. Then bake
 the portable set and rebuild the delivery materials:
 
 ```bash
