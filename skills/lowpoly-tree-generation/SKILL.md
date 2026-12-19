@@ -1,13 +1,13 @@
 ---
 name: lowpoly-tree-generation
-description: "Build species-specific, optimized Blender trees using branching skeletons, joined bark, cutout leaf cards, canopy normals, UVs, and mesh checks. Use for tree props, forest vegetation and Unity or VRChat exports. Use the project UV-guided texturing workflow for leaf and bark images."
+description: "Build species-specific, optimized Blender trees using branching skeletons, joined bark, cutout leaf cards, canopy normals, UVs, and mesh checks. Use for tree props, forest vegetation, and Roblox Studio GLB/FBX exports. Use the project UV-guided texturing workflow for leaf and bark images."
 ---
 
 # Low-poly tree generation (Blender script pipeline)
 
 Proven method: a family of 11 trees (6 olive variants, Japanese maple, Italian cypress, birch clump/single/weeping, ficus, stone pine) at **2.5–3.4k tris each**, gpt-image textures. The user liked the style ("custom olive style") enough to ask for a matching family. He **disliked toon-style trees** (a toon birch and an aspen were rejected) — aim realistic-textured, low-poly silhouette.
 
-Everything is headless Blender **5.1** (launch the installed Blender executable in background mode) plus Python 3 with `numpy pillow scipy` for textures. Scripts are in `scripts/`; the Unity shader in `unity/`.
+**Runtime (*Desa Jagad Liya* alignment):** Prefer executing builds directly in the live active Blender MCP session when Blender is open; use headless Blender (`--background`) only for heavy offline generation/validation passes, then reload the resulting `.blend` into the live viewport before QA. Export matte Roblox-ready GLB/FBX (ignore legacy `unity/` shaders). Texture helper scripts use Python 3 with `numpy pillow scipy` under `scripts/`.
 
 | Script | Runs in | Job |
 |---|---|---|
@@ -35,9 +35,10 @@ Everything is headless Blender **5.1** (launch the installed Blender executable 
 | `prompts/*.txt` | — | the exact image-gen prompts used |
 
 ## Scale: build for the world's reference avatar
-`CFG` `height`/`width`, limb lengths and the Variants are full-size real-world species values. Worlds are
-built for people about **1.4 m tall** (WORLD.md reference eye height, default 1.3 m; spatial-design §5.9),
-so trees and shrubs are scaled by **k = 0.8** (fixed) before they are placed:
+
+> **Desa Jagad Liya (1996) Scale & Budget Override:** Use Roblox R15 scale (`1 stud = 0.28m`, player height `~5.5 studs / 1.54m`), obey `docs/budgets.md` Hero Tree budgets (`3,500` High / `1,200` Low tris), and stay inside `docs/art-style-spec.md` deep humid tropical foliage palette (`#3B5439`, matte `0.82–0.92`, never neon lime). Do **not** apply the legacy `k = 0.8` VRChat 1.4m shrink factor below for *Desa Jagad Liya* assets.
+
+`CFG` `height`/`width`, limb lengths and the Variants are full-size real-world species values. (Legacy VRChat worlds used 1.4 m avatars with `k = 0.8`; apply that only when explicitly building for those targets.)
 a tree at species height next to the reference avatar reads as oversized. Scale the placed instance
 uniformly by k (leaves and bark tile shrink with it, which is intended), or build a world-specific
 config with `height`/`width` ×k. Check every tree once beside the reference capsule at the reference

@@ -2,9 +2,10 @@
 name: roblox-map-grid-blockout
 description: >-
   Plan a Roblox map on a strict grid, build a plain gray-box blockout in Roblox Studio via MCP,
-  and balance lanes, travel timing, sightlines, cover, and optional box-destruction structure
-  before any 3D models or textures are created. Use when starting a new Roblox map, prototyping
-  level layout, balancing FPS/arena routes, or auditing blockout playability.
+  and validate lanes, walkable clearances, sightlines, exploration loops, and cover before any
+  3D models or textures are created. Defaults to Desa Jagad Liya (1996) 1-4 player co-op survival
+  horror specs (12-stud grid, 14-stud story height); optional FPS symmetry and box-destruction
+  modes apply only when explicitly requested for non-horror maps.
 ---
 
 # Roblox Map Grid Blockout
@@ -17,23 +18,22 @@ Read [references/grid-and-destruction-spec.md](references/grid-and-destruction-s
 
 1. **Plan First, Build Second:** Produce the grid plan (`docs/map-grid-plan.md` + `docs/map-grid.json`) and wait for explicit user approval before spawning parts in Roblox Studio.
 2. **Pure Gray-Box Only:** Use only primitive `Part` / `WedgePart` geometry with `SmoothPlastic` material and muted semantic colors. Zero custom meshes, zero textures, zero decorative props.
-3. **Strict Grid Snapping:** Every floor, wall, building footprint, and cover block snaps to the chosen grid unit (default `8 studs` per cell; wall height `12–16 studs` per story).
-4. **Fairness & Clearance:**
-   - Competitive team travel time to primary objectives must be balanced (target delta `<= 0.5s`).
-   - Walkable lanes must be at least `1 cell` (`8 studs`) wide; R15 doorways at least `5 x 7.5 studs`.
-   - Gameplay cover placement must be intentional and symmetrical/fair in value.
+3. **Strict Grid Snapping:** Every floor, wall, building footprint, and cover block snaps to the chosen grid unit (default **`12 studs` per cell; `14-stud` story height** for *Desa Jagad Liya*, matching `docs/budgets.md`).
+4. **Clearance & Layout Fairness:**
+   - Walkable corridors/clearances must be at least **`>= 4.5 studs`**; R15 doorways at least **`5 × 7.5 studs`** (`4.0–6.0 studs` preferred for co-op).
+   - Prioritize grounded exploration sightlines, readable wayfinding, safe-room contrast, and anti-softlock loops for *Desa Jagad Liya*. (Competitive team travel-time symmetry `<= 0.5s` applies **only** if explicitly building an arena/FPS map.)
 5. **Proof Before Done:** Never mark a blockout finished without capturing top-down and player-eye screenshots via Roblox MCP (`screen_capture`), reporting measured travel times and sightline checks, and confirming zero console errors (`get_console_output`).
 
 ## Workflow
 
 ### Step 1: Lock the Map Contract
 Confirm or propose (tagging AI additions as `[PROPOSAL]` vs `[CONFIRMED]`):
-- **Game mode & player count** (e.g., 12v12 FPS, co-op dungeon, open hub).
-- **Grid dimensions & cell size** (e.g., `40 x 32 cells` at `8 studs/cell` = `320 x 256 studs`).
-- **Key landmarks:** Spawn zones, 2–3 primary fight/objective areas, flanking lanes, and verticality (rooftops, underground/cisterns).
+- **Game mode & player count** (default: **1–4 player co-op investigative survival horror**; override only if explicitly building another mode).
+- **Grid dimensions & cell size** (default: `12 studs/cell`, `14-stud` story height).
+- **Key landmarks:** Spawn zones, main road/hub, story objectives, safe rooms, stealth/hiding routes, and verticality (attics, basements, ridges).
 - **Building roster:** Count, distinct footprints (`L`, `U`, `H`, `Courtyard`, `Split`), story count, and functional role for each building.
-- **Cover budget:** Target number of cover positions across streets and plazas.
-- **Destruction mode:** Whether walls/floors/columns must be tagged as destructible structural boxes.
+- **Cover & hiding budget:** Grounded cover and stealth hiding positions across interiors and streets (`GameplayCover = true`).
+- **Destruction mode (optional, non-horror only):** Disabled by default for *Desa Jagad Liya*; enable structural box tags only when explicitly requested.
 
 ### Step 2: Author the Grid Plan & Get Approval
 Write two files in the project's `docs/` folder:

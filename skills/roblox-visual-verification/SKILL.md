@@ -16,7 +16,7 @@ Before confirming **any** of the following changes as complete to the user:
 
 You **MUST**:
 1. **Stage the scene in Roblox Studio** (use Edit mode for static geometry/props, or Play mode with a live NPC/player for animations, seats, and UI).
-2. **Aim the camera cleanly** at the exact subject from a clear, well-lit 3/4 or side angle (unobstructed by terrain or walls; add a temporary preview light in Play mode only if pitch dark, never save temp lights).
+2. **Aim the camera cleanly** at the exact subject from a clear, well-lit 3/4 or side angle (unobstructed by terrain or walls; check `ServerStorage.CameraBookmarks` first for standardized Map 1 / Village framing presets; add a temporary preview light in Play mode only if pitch dark, never save temp lights).
 3. **Capture a screenshot** using the `Roblox_Studio` MCP `screen_capture` tool.
 4. **Visually inspect the captured image** using `read_file` on the returned image path.
 5. **Audit rigorously for defects:**

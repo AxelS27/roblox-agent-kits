@@ -7,6 +7,12 @@ description: Texture a 3D asset by giving an image-editing model its actual mesh
 
 The image model paints the surface. The 3D and image-processing tools supply geometry guides, register the images, derive any requested material maps, and verify the result on the mesh. This workflow works with an image-editing tool or API and a 3D editor that can read per-corner UVs.
 
+## Desa Jagad Liya (1996) Project Alignment
+
+- Stay strictly inside `docs/art-style-spec.md` matte 1996 rural Central Java color families (`Roughness >= 0.85` for architectural surfaces, `Metalness = 0` on non-metals, zero neon/flashy glow).
+- Never bake directional cast shadows into albedo — Roblox `Future` Lighting casts real shadows.
+- Visually pre-check every generated or edited atlas for Roblox moderation safety before upload (zero unintended text, third-party logos, or red blood-like splatters).
+
 ## Ask two art-direction questions
 
 Inspect the reference first. If the request depends on an unavailable image, ask for it alongside the two choices. For a new asset, ask both questions together and wait for the unanswered choices before generating. Carry explicit answers forward during revisions. If the user delegates a choice, make it from the reference and say what you chose.

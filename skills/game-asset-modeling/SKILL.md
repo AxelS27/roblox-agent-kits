@@ -25,21 +25,14 @@ yourself and through a fresh-eyes critic. Neither replaces the other.
   gate, silhouette IoU, 3D form) *inside* this skill's Form stage, then come back here for
   game finishing. Don't use its Phase 5 materials: Cycles-only procedural shading doesn't
   survive glTF export. Bake it.
-- If Blender MCP is connected, use it to *look* (viewport screenshots) while iterating on
-  form. The **build itself always runs as a headless script** so it is reproducible and
-  runs in parallel.
+- When Blender MCP is connected to the user's open Blender session, **execute and update directly in live active Blender (`execute_blender_code`)** — never run silent headless builds in place of an active session. Reserve headless `blender --background` strictly for heavy offline batch bake/validation scripts if needed, and ALWAYS reload the resulting `*_master.blend` into the live Blender viewport (`bpy.ops.wm.open_mainfile`) before QA/review.
 
 ## Setup
 
 - **Tools, once per machine:** `tools/setup.sh` from this skill directory (POSIX shell). On Windows the optional engine-review dependencies can be installed by running `npm ci --ignore-scripts` in `tools`, followed by `npx --no-install playwright install chromium-headless-shell`. The core Blender modeling scripts run independently. The setup script
   installs Babylon, Playwright and the Khronos glTF validator. It also needs Blender 4.2+
   (tested on 5.1) and python3 with numpy, pillow and opencv.
-- **Project spec, once per project:** the scripts read `<project>/assets/spec.json`, which
-  is the machine-readable form of the project's delivery-spec document (for irongrip:
-  ASSETS.md §0 plus Style Guide S3/S13). If it's missing, build it first, following
-  `references/project-spec.md`. When the document and spec.json disagree, the document
-  wins: fix spec.json and say so. Spec contradictions (e.g. a floor height that isn't on the
-  grid) go to the user. Don't silently pick one.
+- **Project spec, once per project:** For *Desa Jagad Liya* (1996), the authoritative delivery spec is `docs/art-style-spec.md`, `docs/budgets.md` (`1 stud = 0.28m`), and `build/asset-ids.json`. For generic external projects, scripts read `<project>/assets/spec.json` (built following `references/project-spec.md`). When a document and `spec.json` disagree, the document wins. Spec contradictions go to the user — do not silently pick one.
 - **Material library:** `<project>/assets/materials.json` plus `assets/src/tex/`. Kit and
   environment assets draw from it; see `references/materials.md`. Build the library
   *before* the kit, because interiors and props are cheap once it exists.

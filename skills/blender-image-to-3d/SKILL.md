@@ -29,16 +29,13 @@ as inferred. Say so when a single image forces inference; do not present a guess
 
 ## Runtime
 
-- Blender 4.2 or newer (used through 5.2), run headless: `blender --background --python <script> -- <args>`.
-  Blender 5.x changed several APIs these builds touch; `references/blender-5-notes.md` lists them
-  with runtime, baking and review lessons.
+- **Live Active Blender First (*Desa Jagad Liya* rule):** When Blender MCP is connected to the user's open Blender session, execute scripts directly inside the active session (`execute_blender_code`, e.g., `exec(open(path).read())`) so the user can watch and inspect live. Never spawn a silent headless build when an active Blender session is connected.
+- Reserve headless Blender 4.2+ (`blender --background --python <script> -- <args>`) strictly for heavy offline batch bake/render passes when needed — and ALWAYS reload the resulting `*_master.blend` into the user's live Blender viewport (`bpy.ops.wm.open_mainfile`) before QA/review.
+- For *Desa Jagad Liya* (1996), target **Roblox Studio** (`1 stud = 0.28m`, `docs/budgets.md`, `docs/art-style-spec.md`, `build/asset-ids.json`) rather than Unity.
+- Blender 5.x changed several APIs these builds touch; `references/blender-5-notes.md` lists them with runtime, baking and review lessons.
   Resolve the binary once: `$BLENDER_BIN`, then `blender` on PATH, then
   `/Applications/Blender.app/Contents/MacOS/Blender`. Workbench renders need no GPU on macOS or
   Windows; on a headless Linux box without a GPU, pass `--engine cycles` to review_render.py.
-- A live Blender session through an MCP server (execute-Python tool) is optional and useful for
-  inspection. Even then, build through the numbered scripts and save the same master file, so the
-  build stays reproducible. In a live session, `exec(open(path).read())` a script and call its
-  functions instead of the command line.
 - All modelling is written as bpy code in `<asset>/build/NN_<phase>.py`, copied from
   `assets/build_template.py`. Each script opens the master, deletes what it owns, rebuilds it,
   saves. Rerunning any phase is safe. Constants are measured metres with a comment naming the
